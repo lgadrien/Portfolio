@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 
 export const ThemeContext = createContext();
 
@@ -21,15 +22,35 @@ const ThemeProvider = ({ children }) => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
+  // Toute la page bascule d'un bloc : sinon chaque élément (header fixe, fond, body)
+  // suit sa propre durée de transition et le changement paraît décalé.
   const toggleDarkMode = () => {
-    setDarkMode((prev) => {
-      try {
-        localStorage.setItem("darkMode", JSON.stringify(!prev));
-      } catch {
-        // pas de persistance possible : le choix vaut pour la session
-      }
-      return !prev;
-    });
+    const next = !darkMode;
+    try {
+      localStorage.setItem("darkMode", JSON.stringify(next));
+    } catch {
+      // pas de persistance possible : le choix vaut pour la session
+    }
+
+    const root = document.documentElement;
+    const apply = () => {
+      root.classList.add("theme-switching");
+      root.classList.toggle("dark", next);
+      flushSync(() => setDarkMode(next));
+    };
+    const done = () => root.classList.remove("theme-switching");
+
+    if (
+      document.startViewTransition &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      // Fondu unique de la page entière (capture avant / après)
+      document.startViewTransition(apply).finished.finally(done);
+    } else {
+      apply();
+      void root.offsetHeight; // applique les nouvelles couleurs avant de réactiver les transitions
+      done();
+    }
   };
 
   return (
