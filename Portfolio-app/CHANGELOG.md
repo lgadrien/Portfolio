@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.4.0](https://github.com/lgadrien/Portfolio/compare/v1.3.0...v1.4.0) (2026-12-07)
+
+
+### Features
+
+* **projects:** add projects section ([0bf0127](https://github.com/lgadrien/Portfolio/commit/0bf01271d9a587b7363fb8be5cf7e8a445972cbd))
+
 ## [1.3.0](https://github.com/lgadrien/Portfolio/compare/v1.2.0...v1.3.0) (2026-12-07)
 
 
