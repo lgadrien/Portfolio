@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.1.5](https://github.com/lgadrien/Portfolio/compare/v1.1.4...v1.1.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **contact:** show a specific message when fields are invalid ([1f1a198](https://github.com/lgadrien/Portfolio/commit/1f1a198a8fdddce401257be02e9154869f93c660))
+
 ### [1.1.4](https://github.com/lgadrien/Portfolio/compare/v1.1.3...v1.1.4) (2026-12-07)
 
 ### [1.1.3](https://github.com/lgadrien/Portfolio/compare/v1.1.2...v1.1.3) (2026-12-07)
