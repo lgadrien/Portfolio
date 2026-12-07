@@ -70,7 +70,7 @@ const ContactForm = () => {
     event.preventDefault();
 
     if (!validateForm()) {
-      toast.error(t.contact.form.errorMessage, {
+      toast.error(t.contact.form.invalidMessage, {
         position: "top-right",
         autoClose: 3000,
         theme: darkMode ? "dark" : "light",

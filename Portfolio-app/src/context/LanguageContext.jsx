@@ -47,6 +47,7 @@ const translations = {
         successMessage:
           "Merci pour votre message. Je vous répondrai rapidement.",
         errorMessage: "Une erreur s'est produite. Veuillez réessayer.",
+        invalidMessage: "Vérifiez les champs en rouge.",
       },
     },
     footer: {
@@ -101,6 +102,7 @@ const translations = {
         sending: "Sending...",
         successMessage: "Thank you for your message. I will reply soon.",
         errorMessage: "An error occurred. Please try again.",
+        invalidMessage: "Please check the fields in red.",
       },
     },
     footer: {
