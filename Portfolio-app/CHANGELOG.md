@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.1.1](https://github.com/lgadrien/Portfolio/compare/v1.1.0...v1.1.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **theme:** switch light/dark in a single page-wide fade ([c9f5bfc](https://github.com/lgadrien/Portfolio/commit/c9f5bfc6754e4f8bbc4d1e9cb6cfb03a10d64653))
+
 ## [1.1.0](https://github.com/lgadrien/Portfolio/compare/v1.0.2...v1.1.0) (2026-12-07)
 
 
