@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { ThemeContext } from "../../context/ThemeContext";
 import { LanguageContext } from "../../context/LanguageContext";
+import { createPortal } from "react-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import emailjs from "@emailjs/browser";
@@ -118,7 +119,8 @@ const ContactForm = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-5 lg:px-10">
-      <ToastContainer />
+      {/* Rendu dans <body> : sinon coincé dans le calque z-10 de la page, sous le header fixe */}
+      {createPortal(<ToastContainer style={{ top: "6rem" }} />, document.body)}
       <SectionHeading index="03" title={t.contact.title} subtitle={t.contact.subtitle} />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
