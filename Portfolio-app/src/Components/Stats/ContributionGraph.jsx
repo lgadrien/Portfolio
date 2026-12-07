@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import { ThemeContext } from "../../context/ThemeContext";
 import { LanguageContext } from "../../context/LanguageContext";
-import { FaChartArea } from "react-icons/fa";
+import SectionHeading from "../SectionHeading";
 import { getGithubContributions } from "../../services/githubService";
 
 const ContributionGraph = ({ username }) => {
@@ -93,64 +93,41 @@ const ContributionGraph = ({ username }) => {
   ];
 
   /* Configuration du graph */
-  const chartColor = darkMode ? "#8B5CF6" : "#8B5CF6"; // Violet
+  const chartColor = darkMode ? "#8B5CF6" : "#7C3AED"; // Accent
   const fillColor = "url(#colorPv)";
 
   if (loading) {
     return (
       <div className="mb-12 animate-pulse">
-        <div className="h-8 w-48 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
-        <div className="h-[300px] bg-gray-200 dark:bg-gray-700 rounded-xl"></div>
+        <div className="h-8 w-48 bg-light-text/10 dark:bg-dark-surface rounded mb-4"></div>
+        <div className="h-[300px] bg-light-text/10 dark:bg-dark-surface rounded-lg"></div>
       </div>
     );
   }
 
   return (
     <div className="mb-12">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-dark-accent/10 rounded-lg">
-            <FaChartArea className="text-2xl text-dark-accent" />
-          </div>
-          <div>
-            <h2
-              className={`text-2xl font-bold ${
-                darkMode ? "text-dark-text" : "text-light-text"
-              }`}
-            >
-              {language === "fr" ? "Contributions" : "Contributions"}
-            </h2>
-            <p
-              className={`text-sm ${
-                darkMode ? "text-gray-400" : "text-gray-500"
-              }`}
-            >
-              {totalContributions}{" "}
-              {language === "fr"
-                ? "contributions sur la période"
-                : "contributions in range"}
-            </p>
-          </div>
-        </div>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <SectionHeading
+          index="01"
+          title="Contributions"
+          subtitle={`${totalContributions} ${
+            language === "fr" ? "contributions sur la période" : "contributions in range"
+          }`}
+          className=""
+        />
 
         {/* Range Selectors */}
-        <div
-          className={`flex flex-wrap gap-1 p-1 rounded-lg ${
-            darkMode ? "bg-dark-surface" : "bg-gray-100"
-          }`}
-        >
+        <div className="flex flex-wrap gap-1 p-1 rounded-lg border border-light-text/10 bg-light-bg dark:border-dark-bg dark:bg-dark-surface">
           {ranges.map((r) => (
             <button
               key={r.value}
               onClick={() => setRange(r.value)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-200 ${
+              aria-pressed={range === r.value}
+              className={`font-mono px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-200 ${
                 range === r.value
-                  ? "bg-dark-accent text-white shadow-md"
-                  : `${
-                      darkMode
-                        ? "text-gray-400 hover:text-white"
-                        : "text-gray-500 hover:text-gray-900"
-                    } hover:bg-black/5 dark:hover:bg-white/5`
+                  ? "bg-light-accent text-light-bg dark:bg-dark-accent dark:text-dark-deep"
+                  : "text-light-text-secondary hover:text-light-text hover:bg-light-text/5 dark:text-dark-text/60 dark:hover:text-dark-text dark:hover:bg-dark-bg"
               }`}
             >
               {r.label}
@@ -160,11 +137,7 @@ const ContributionGraph = ({ username }) => {
       </div>
 
       <div
-        className={`w-full h-[350px] rounded-2xl border p-4 shadow-lg transition-all duration-300 ${
-          darkMode
-            ? "bg-dark-surface/40 border-white/5"
-            : "bg-light-surface/60 border-gray-200"
-        } backdrop-blur-md`}
+        className="w-full h-[350px] rounded-lg border border-light-text/10 bg-light-bg dark:border-dark-bg dark:bg-dark-surface p-4 transition-all duration-300"
       >
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={filteredData}>
@@ -177,11 +150,11 @@ const ContributionGraph = ({ username }) => {
             <CartesianGrid
               strokeDasharray="3 3"
               vertical={false}
-              stroke={darkMode ? "#374151" : "#E5E7EB"}
+              stroke={darkMode ? "#313338" : "rgba(30,41,59,0.12)"}
             />
             <XAxis
               dataKey="date"
-              tick={{ fill: darkMode ? "#9CA3AF" : "#6B7280", fontSize: 12 }}
+              tick={{ fill: darkMode ? "rgba(243,244,246,0.6)" : "#64748B", fontSize: 12 }}
               tickFormatter={(str) => {
                 const d = new Date(str);
                 return d.toLocaleDateString(
@@ -194,17 +167,17 @@ const ContributionGraph = ({ username }) => {
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: darkMode ? "#9CA3AF" : "#6B7280", fontSize: 12 }}
+              tick={{ fill: darkMode ? "rgba(243,244,246,0.6)" : "#64748B", fontSize: 12 }}
               axisLine={false}
               tickLine={false}
               allowDecimals={false}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: darkMode ? "#1F2937" : "#FFFFFF",
-                borderColor: darkMode ? "#374151" : "#E5E7EB",
-                borderRadius: "0.75rem",
-                color: darkMode ? "#F3F4F6" : "#111827",
+                backgroundColor: darkMode ? "#2B2D31" : "#FFFFFF",
+                borderColor: darkMode ? "#313338" : "rgba(30,41,59,0.12)",
+                borderRadius: "0.5rem",
+                color: darkMode ? "#F3F4F6" : "#1E293B",
                 boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
               }}
               itemStyle={{ color: chartColor }}

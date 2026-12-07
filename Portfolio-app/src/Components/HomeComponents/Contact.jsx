@@ -1,15 +1,33 @@
 import { useContext, useState } from "react";
 import { ThemeContext } from "../../context/ThemeContext";
 import { LanguageContext } from "../../context/LanguageContext";
-import { FaUser, FaEnvelope, FaRegCommentDots } from "react-icons/fa";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import emailjs from "@emailjs/browser";
 import logger from "../../utils/logger";
+import SectionHeading from "../SectionHeading";
+
+const EMAIL = "adrien.leguen.p@gmail.com";
+
+const CHANNELS = [
+  ["email", EMAIL, `mailto:${EMAIL}`],
+  ["linkedin", "in/adrien-le-guen", "https://www.linkedin.com/in/adrien-le-guen/"],
+  ["github", "lgadrien", "https://github.com/lgadrien"],
+];
+
+const fieldClass = (hasError) =>
+  `w-full rounded-md border px-4 py-3 text-[15px] transition-colors duration-200 focus:outline-none focus:ring-2 bg-light-bg text-light-text placeholder:text-light-text-secondary/70 dark:bg-dark-surface dark:text-dark-text dark:placeholder:text-dark-text/35 ${
+    hasError
+      ? "border-red-500 focus:ring-red-500/40"
+      : "border-light-text/15 focus:border-light-accent focus:ring-light-accent/25 dark:border-dark-bg dark:focus:border-dark-accent dark:focus:ring-dark-accent/25"
+  }`;
+
+const labelClass =
+  "mb-1.5 block font-mono text-xs uppercase tracking-[0.08em] text-light-text-secondary dark:text-dark-text/55";
 
 const ContactForm = () => {
   const { darkMode } = useContext(ThemeContext);
-  const { t, language } = useContext(LanguageContext);
+  const { t } = useContext(LanguageContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -93,189 +111,124 @@ const ContactForm = () => {
       });
   };
 
+  const fields = [
+    ["name", "text", t.contact.form.name, t.contact.form.namePlaceholder],
+    ["email", "email", t.contact.form.email, t.contact.form.emailPlaceholder],
+  ];
+
   return (
-    <div
-      id="contact"
-      className={`w-full py-20 mx-auto max-w-3xl px-4 bg-transparent text-center ${
-        darkMode ? "text-white" : "text-light-accent"
-      }`}
-    >
+    <div className="mx-auto max-w-6xl px-5 lg:px-10">
       <ToastContainer />
-      <h2 className="text-4xl font-bold mb-4 text-center">
-        <span
-          className={`${
-            darkMode ? "text-dark-accent" : "text-light-accent"
-          } font-bold`}
-        >
-          {t.contact.title}
-        </span>
-      </h2>
-      <p className="mb-10 text-center text-lg dark:text-gray-300">
-        {t.contact.subtitle}
-      </p>
-      <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-        <div className="relative transform transition-all duration-300 hover:scale-105">
-          <label htmlFor="name" className="sr-only">
-            {t.contact.form.name}
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required
-            value={formData.name}
-            onChange={handleChange}
-            placeholder={t.contact.form.namePlaceholder}
-            aria-required="true"
-            aria-invalid={errors.name ? "true" : "false"}
-            aria-describedby={errors.name ? "name-error" : undefined}
-            className={`w-full pl-12 pr-4 py-4 rounded-xl focus:outline-none focus:ring-2 transition-all duration-300 backdrop-blur-md ${
-              errors.name
-                ? "border-2 border-red-500 focus:ring-red-500"
-                : darkMode
-                ? "focus:ring-dark-accent focus:ring-offset-2"
-                : "focus:ring-light-accent focus:ring-offset-2"
-            } ${
-              darkMode
-                ? "bg-dark-surface/60 text-white placeholder-gray-400 shadow-lg border border-gray-800"
-                : "bg-white/60 text-light-accent placeholder-gray-500 shadow-md border border-gray-300"
-            }`}
-          />
-          <FaUser
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 pointer-events-none"
-            aria-hidden="true"
-          />
-          {errors.name && (
-            <p
-              id="name-error"
-              className="text-red-500 text-sm mt-1 ml-4"
-              role="alert"
-            >
-              {errors.name}
-            </p>
-          )}
+      <SectionHeading index="03" title={t.contact.title} subtitle={t.contact.subtitle} />
+
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
+        {/* Canaux directs */}
+        <div className="font-mono text-sm">
+          <p className="mb-4 text-light-text dark:text-dark-text">
+            <span className="text-light-accent dark:text-dark-accent">$</span> cat contact.txt
+          </p>
+          <ul className="border-t border-light-text/10 dark:border-dark-bg">
+            {CHANNELS.map(([key, value, href]) => (
+              <li key={key} className="border-b border-light-text/10 dark:border-dark-bg">
+                <a
+                  href={href}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
+                >
+                  <span className="w-20 shrink-0 text-xs uppercase tracking-[0.08em] text-light-text-secondary dark:text-dark-text/50">
+                    {key}
+                  </span>
+                  <span className="flex-1 truncate text-light-text group-hover:text-light-accent dark:text-dark-text dark:group-hover:text-dark-accent">
+                    {value}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-light-accent transition-transform group-hover:translate-x-1 dark:text-dark-accent"
+                  >
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="relative transform transition-all duration-300 hover:scale-105">
-          <label htmlFor="email" className="sr-only">
-            {t.contact.form.email}
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            value={formData.email}
-            onChange={handleChange}
-            placeholder={t.contact.form.emailPlaceholder}
-            aria-required="true"
-            aria-invalid={errors.email ? "true" : "false"}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            className={`w-full pl-12 pr-4 py-4 rounded-xl focus:outline-none focus:ring-2 transition-all duration-300 backdrop-blur-md ${
-              errors.email
-                ? "border-2 border-red-500 focus:ring-red-500"
-                : darkMode
-                ? "focus:ring-dark-accent focus:ring-offset-2"
-                : "focus:ring-light-accent focus:ring-offset-2"
-            } ${
-              darkMode
-                ? "bg-dark-surface/60 text-white placeholder-gray-400 shadow-lg border border-gray-800"
-                : "bg-white/60 text-light-accent placeholder-gray-500 shadow-md border border-gray-300"
-            }`}
-          />
-          <FaEnvelope
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 pointer-events-none"
-            aria-hidden="true"
-          />
-          {errors.email && (
-            <p
-              id="email-error"
-              className="text-red-500 text-sm mt-1 ml-4"
-              role="alert"
-            >
-              {errors.email}
-            </p>
-          )}
-        </div>
-        <div className="relative transform transition-all duration-300 hover:scale-105">
-          <label htmlFor="message" className="sr-only">
-            {t.contact.form.message}
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows="6"
-            required
-            value={formData.message}
-            onChange={handleChange}
-            placeholder={t.contact.form.messagePlaceholder}
-            aria-required="true"
-            aria-invalid={errors.message ? "true" : "false"}
-            aria-describedby={errors.message ? "message-error" : undefined}
-            className={`w-full pl-12 pr-4 py-4 rounded-xl focus:outline-none focus:ring-2 resize-none transition-all duration-300 backdrop-blur-md ${
-              errors.message
-                ? "border-2 border-red-500 focus:ring-red-500"
-                : darkMode
-                ? "focus:ring-dark-accent focus:ring-offset-2"
-                : "focus:ring-light-accent focus:ring-offset-2"
-            } ${
-              darkMode
-                ? "bg-dark-surface/60 text-white placeholder-gray-400 shadow-lg border border-gray-800"
-                : "bg-white/60 text-light-accent placeholder-gray-500 shadow-md border border-gray-300"
-            }`}
-          ></textarea>
-          <FaRegCommentDots
-            className="absolute left-4 top-4 text-gray-500 dark:text-gray-400 pointer-events-none"
-            aria-hidden="true"
-          />
-          {errors.message && (
-            <p
-              id="message-error"
-              className="text-red-500 text-sm mt-1 ml-4"
-              role="alert"
-            >
-              {errors.message}
-            </p>
-          )}
-        </div>
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className={`w-full py-4 rounded-xl transition-all duration-300 font-semibold text-lg shadow-lg transform hover:scale-105 ${
-            isSubmitting
-              ? "bg-gray-400 cursor-not-allowed"
-              : darkMode
-              ? "bg-dark-accent text-dark-bg hover:bg-white"
-              : "bg-light-accent text-white hover:bg-dark-accent"
-          }`}
-          aria-label={
-            isSubmitting ? t.contact.form.sending : t.contact.form.send
-          }
-        >
-          {isSubmitting ? (
-            <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  fill="none"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
-              {t.contact.form.sending}
-            </span>
-          ) : (
-            t.contact.form.send
-          )}
-        </button>
-      </form>
+
+        {/* Formulaire */}
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {fields.map(([name, type, label, placeholder]) => (
+              <div key={name}>
+                <label htmlFor={name} className={labelClass}>
+                  {label}
+                </label>
+                <input
+                  type={type}
+                  id={name}
+                  name={name}
+                  required
+                  value={formData[name]}
+                  onChange={handleChange}
+                  placeholder={placeholder}
+                  aria-required="true"
+                  aria-invalid={errors[name] ? "true" : "false"}
+                  aria-describedby={errors[name] ? `${name}-error` : undefined}
+                  className={fieldClass(errors[name])}
+                />
+                {errors[name] && (
+                  <p id={`${name}-error`} className="mt-1.5 text-sm text-red-500" role="alert">
+                    {errors[name]}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+          <div>
+            <label htmlFor="message" className={labelClass}>
+              {t.contact.form.message}
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              value={formData.message}
+              onChange={handleChange}
+              placeholder={t.contact.form.messagePlaceholder}
+              aria-required="true"
+              aria-invalid={errors.message ? "true" : "false"}
+              aria-describedby={errors.message ? "message-error" : undefined}
+              className={`${fieldClass(errors.message)} resize-none`}
+            />
+            {errors.message && (
+              <p id="message-error" className="mt-1.5 text-sm text-red-500" role="alert">
+                {errors.message}
+              </p>
+            )}
+          </div>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex items-center gap-2 rounded-md px-5 py-3 font-mono text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
+          >
+            {isSubmitting ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin"
+                />
+                {t.contact.form.sending}
+              </>
+            ) : (
+              <>
+                {t.contact.form.send} <span aria-hidden="true">→</span>
+              </>
+            )}
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

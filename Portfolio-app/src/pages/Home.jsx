@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import "../App.css";
 import Présentation from "../Components/HomeComponents/Présentation";
 import TechSkills from "../Components/HomeComponents/TechSkills";
 import Timeline from "../Components/HomeComponents/Timeline";
@@ -14,8 +13,7 @@ const Home = () => {
 
   useEffect(() => {
     if (location.state?.targetId) {
-      // Petit délai technique pour laisser le temps au layout de se stabiliser
-      // et s'assurer que le DOM est prêt.
+      // Laisse le layout se stabiliser avant de scroller
       requestAnimationFrame(() => {
         scrollToSection(location.state.targetId);
       });
@@ -26,33 +24,21 @@ const Home = () => {
   }, [location.state, scrollToSection]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden relative bg-light-bg dark:bg-dark-bg">
+    <div className="min-h-screen w-full overflow-x-hidden relative">
       <AnimatedBackground />
       <div className="relative z-10">
-        <div
-          id="présentation"
-          className="min-h-fit lg:min-h-screen flex items-center justify-center pt-32 pb-8"
-        >
+        <section id="présentation" className="pt-32 lg:pt-36">
           <Présentation />
-        </div>
-        <div
-          id="techskills"
-          className="min-h-fit lg:min-h-screen flex items-start justify-center pt-4 pb-8"
-        >
+        </section>
+        <section id="techskills" className="py-16 lg:py-24">
           <TechSkills />
-        </div>
-        <div
-          id="timeline"
-          className="min-h-fit lg:min-h-screen flex items-start justify-center pt-4 pb-8"
-        >
+        </section>
+        <section id="timeline" className="py-16 lg:py-24">
           <Timeline />
-        </div>
-        <div
-          id="contact"
-          className="min-h-fit lg:min-h-screen flex items-start justify-center pt-4 pb-8"
-        >
+        </section>
+        <section id="contact" className="py-16 lg:py-24">
           <Contact />
-        </div>
+        </section>
       </div>
     </div>
   );

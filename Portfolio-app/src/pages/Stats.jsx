@@ -1,41 +1,47 @@
 import { useState, useEffect, useContext } from "react";
 import { LanguageContext } from "../context/LanguageContext";
 import { useGithubStats } from "../hooks/useGithubStats";
-import StatCard from "../Components/Stats/StatCard";
 import LanguageChart from "../Components/Stats/LanguageChart";
 import RepoList from "../Components/Stats/RepoList";
-import ProfileInfo from "../Components/Stats/ProfileInfo";
 import MetricsGrid from "../Components/Stats/MetricsGrid";
 import ContributionGraph from "../Components/Stats/ContributionGraph";
-import {
-  FaGithub,
-  FaStar,
-  FaCodeBranch,
-  FaUsers,
-  FaEye,
-  FaCalendar,
-} from "react-icons/fa";
-import { motion } from "framer-motion";
+import AnimatedBackground from "../Components/AnimatedBackground";
+import SectionHeading from "../Components/SectionHeading";
+import KpiStrip from "../Components/KpiStrip";
+import { FaGithub } from "react-icons/fa";
+
+const USERNAME = "lgadrien";
+const accent = "text-light-accent dark:text-dark-accent";
+const muted = "text-light-text-secondary dark:text-dark-text/60";
+
+// Coquille commune aux états chargement / erreur / contenu
+const Shell = ({ children }) => (
+  <div className="relative min-h-screen pt-32 lg:pt-36 pb-16">
+    <AnimatedBackground />
+    <div className="relative z-10 mx-auto max-w-6xl px-5 lg:px-10">{children}</div>
+  </div>
+);
+
+const Prompt = ({ children }) => (
+  <p className="font-mono text-sm text-light-text dark:text-dark-text">
+    <span className={accent}>$</span> {children}
+  </p>
+);
 
 const Stats = () => {
   const { t, language } = useContext(LanguageContext);
-  const { stats: githubStats, loading, error } = useGithubStats("lgadrien");
+  const { stats: githubStats, loading, error } = useGithubStats(USERNAME);
   const [selectedLanguage, setSelectedLanguage] = useState("All");
+  const fr = language === "fr";
 
   useEffect(() => {
     // Désactiver la restauration automatique du scroll
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-
-    // Utiliser un micro-délai pour s'assurer que le DOM est prêt
-    const timer = setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 0);
-
+    const timer = setTimeout(() => window.scrollTo(0, 0), 0);
     return () => {
       clearTimeout(timer);
-      // Réactiver la restauration par défaut en quittant
       if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "auto";
       }
@@ -44,181 +50,143 @@ const Stats = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-light-bg dark:bg-dark-bg pt-24 pb-12 px-4 flex flex-col justify-center items-center">
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.5, 1, 0.5],
-          }}
-          transition={{
-            duration: 1.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="relative mb-8"
-        >
-          {/* Glowing effect behind */}
-          <div className="absolute inset-0 rounded-full blur-xl bg-purple-500/30 dark:bg-purple-400/20 scale-150" />
-          <FaGithub className="text-7xl text-light-accent dark:text-white relative z-10" />
-        </motion.div>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-col items-center"
-        >
-          <div className="h-1.5 w-48 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden mb-4 relative shadow-inner">
-            <motion.div
-              className="absolute top-0 left-0 h-full bg-gradient-to-r from-light-accent to-purple-600 dark:from-white dark:to-gray-400"
-              initial={{ x: "-100%" }}
-              animate={{ x: "100%" }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              style={{ width: "100%" }}
+      <Shell>
+        <div className="min-h-[50vh] flex flex-col justify-center gap-2" role="status">
+          <Prompt>gh api users/{USERNAME}</Prompt>
+          <p className={`font-mono text-sm ${muted}`}>
+            {t.stats.loading}{" "}
+            <span
+              aria-hidden="true"
+              className="inline-block w-2 h-[15px] align-[-2px] bg-light-accent dark:bg-dark-accent animate-blink"
             />
-          </div>
-          <p className="text-lg font-medium text-light-text-secondary dark:text-gray-300 animate-pulse">
-            {t?.stats?.loading || "Chargement de l'activité..."}
           </p>
-        </motion.div>
-      </div>
+        </div>
+      </Shell>
     );
   }
 
   if (error || !githubStats) {
     return (
-      <div className="min-h-screen bg-light-bg dark:bg-dark-bg pt-24 pb-12 px-4 flex justify-center items-center">
-        <div className="text-center text-xl text-light-text-secondary dark:text-gray-400">
-          {t?.stats?.error || "Impossible de charger les statistiques GitHub"}
+      <Shell>
+        <div className="min-h-[50vh] flex flex-col justify-center gap-2" role="alert">
+          <Prompt>gh api users/{USERNAME}</Prompt>
+          <p className="font-mono text-sm text-red-500">error: {t.stats.error}</p>
         </div>
-      </div>
+      </Shell>
     );
   }
 
+  const { bio, location, company } = githubStats;
+  const profile = [
+    ["bio", bio],
+    ["location", location],
+    ["company", company],
+  ].filter(([, v]) => v);
+
   return (
-    <div className="min-h-screen bg-light-bg dark:bg-dark-bg pt-24 pb-12 px-4">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-5xl font-bold text-center mb-4 text-light-text dark:text-dark-text">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-light-accent to-purple-600 dark:from-white dark:to-gray-400">
-            {t?.stats?.title || "Activité GitHub & Réalisations"}
-          </span>
-        </h1>
-        <p className="text-center text-xl mb-12 text-light-text-secondary dark:text-gray-400">
-          {t?.stats?.subtitle ||
-            "Mes statistiques GitHub et l'évolution de mes projets"}
+    <Shell>
+      {/* En-tête */}
+      <header className="motion-safe:animate-fade-up">
+        <p className={`font-mono text-xs uppercase tracking-[0.08em] ${accent}`}>
+          {"// github · "}
+          {USERNAME}
         </p>
+        <h1 className="mt-4 text-4xl sm:text-5xl font-semibold leading-[1.05] tracking-[-0.035em] text-light-text dark:text-dark-text">
+          {t.stats.title}
+        </h1>
+        <p className={`mt-3 text-lg ${muted}`}>{t.stats.subtitle}</p>
 
-        {/* Profile Info Section */}
-        <ProfileInfo stats={githubStats} />
-
-        {/* GitHub Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <StatCard
-            icon={<FaCodeBranch />}
-            title={t?.stats?.publicRepos || "Dépôts publics"}
-            value={githubStats.publicRepos}
-            color="text-blue-500"
-            delay={0.1}
-          />
-          <StatCard
-            icon={<FaStar />}
-            title={t?.stats?.totalStars || "Stars totales"}
-            value={githubStats.totalStars}
-            color="text-yellow-500"
-            delay={0.2}
-          />
-          <StatCard
-            icon={<FaUsers />}
-            title={t?.stats?.followers || "Followers"}
-            value={githubStats.followers}
-            color="text-green-500"
-            delay={0.3}
-          />
-          <StatCard
-            icon={<FaEye />}
-            title={language === "fr" ? "Watchers" : "Watchers"}
-            value={githubStats.totalWatchers}
-            color="text-cyan-500"
-            delay={0.4}
-          />
-        </div>
-
-        {/* Advanced Metrics */}
-        <MetricsGrid stats={githubStats} />
-
-        {/* Contribution Calendar */}
-        <ContributionGraph username="lgadrien" />
-
-        {/* Langages les plus utilisés */}
-        <LanguageChart topLanguages={githubStats.topLanguages} />
-
-        {/* Filtre de projets */}
-
-        {/* Filtre de projets */}
-        <RepoList
-          repos={githubStats.allRepos}
-          allLanguages={githubStats.allLanguages}
-          selectedLanguage={selectedLanguage}
-          onLanguageChange={setSelectedLanguage}
-          totalRepos={githubStats.publicRepos}
-        />
-
-        {/* Recent Projects Section */}
-        {githubStats.recentRepos && githubStats.recentRepos.length > 0 && (
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold mb-6 text-light-text dark:text-dark-text">
-              <FaCalendar className="inline mr-3 text-cyan-500" />
-              {language === "fr" ? "Projets récents" : "Recent Projects"}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {githubStats.recentRepos.map((repo) => (
-                <a
-                  key={repo.id}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-light-surface border-light-accent dark:bg-dark-surface dark:border-dark-accent border-l-4 rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 group"
-                >
-                  <h3 className="text-lg font-bold mb-2 text-light-text dark:text-dark-text group-hover:text-light-accent dark:group-hover:text-dark-accent">
-                    {repo.name}
-                  </h3>
-                  <p className="text-sm mb-3 text-light-text-secondary dark:text-gray-400">
-                    {repo.description?.substring(0, 100) || "No description"}...
-                  </p>
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="text-gray-500 dark:text-gray-500">
-                      {new Date(repo.created_at).toLocaleDateString(
-                        language === "fr" ? "fr-FR" : "en-US"
-                      )}
-                    </span>
-                    <span className="text-yellow-600 dark:text-yellow-400">
-                      ⭐ {repo.stargazers_count}
-                    </span>
-                  </div>
-                </a>
+        {profile.length > 0 && (
+          <div className="mt-8 max-w-2xl overflow-hidden rounded-lg border font-mono text-[13px] leading-[1.75] border-light-text/10 bg-light-bg dark:border-dark-bg dark:bg-dark-surface">
+            <div className="border-b px-4 py-1.5 text-[11px] border-light-text/10 text-light-text-secondary dark:border-dark-bg dark:text-dark-text/40">
+              ~/{USERNAME} — zsh
+            </div>
+            <div className="px-4 py-3">
+              <Prompt>gh api users/{USERNAME}</Prompt>
+              {profile.map(([key, value]) => (
+                <div key={key} className="flex gap-3">
+                  <span className={`w-20 shrink-0 ${accent}`}>{key}</span>
+                  <span className={muted}>{value}</span>
+                </div>
               ))}
             </div>
           </div>
         )}
+      </header>
 
-        {/* GitHub Profile Link */}
-        <div className="text-center mt-12">
-          <a
-            href={`https://github.com/lgadrien`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-light-accent text-white hover:bg-light-hover hover:text-white dark:bg-dark-accent dark:text-dark-bg dark:hover:bg-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105"
-          >
-            <FaGithub size={24} />
-            {t?.stats?.viewGithub || "Voir mon profil GitHub complet"}
-          </a>
-        </div>
+      {/* Chiffres clés */}
+      <div className="mt-10 mb-8">
+        <KpiStrip
+          items={[
+            [githubStats.publicRepos, t.stats.publicRepos],
+            [githubStats.totalStars, t.stats.totalStars],
+            [githubStats.followers, t.stats.followers],
+            [githubStats.yearsActive, fr ? "ans d'activité" : "years active"],
+          ]}
+        />
       </div>
-    </div>
+
+      <MetricsGrid stats={githubStats} />
+
+      <ContributionGraph username={USERNAME} />
+
+      <LanguageChart topLanguages={githubStats.topLanguages} />
+
+      <RepoList
+        repos={githubStats.allRepos}
+        allLanguages={githubStats.allLanguages}
+        selectedLanguage={selectedLanguage}
+        onLanguageChange={setSelectedLanguage}
+        totalRepos={githubStats.publicRepos}
+      />
+
+      {/* Projets récents */}
+      {githubStats.recentRepos?.length > 0 && (
+        <section className="mt-16">
+          <SectionHeading
+            index="04"
+            title={fr ? "Récents" : "Recent"}
+            subtitle={fr ? "derniers dépôts créés" : "latest repositories"}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {githubStats.recentRepos.map((repo) => (
+              <a
+                key={repo.id}
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-lg border p-5 transition-colors border-light-text/10 bg-light-bg hover:border-light-accent dark:border-dark-bg dark:bg-dark-surface dark:hover:border-dark-accent"
+              >
+                <h3 className="font-mono text-base font-medium text-light-text group-hover:text-light-accent dark:text-dark-text dark:group-hover:text-dark-accent">
+                  {repo.name}
+                </h3>
+                <p className={`mt-2 mb-4 text-sm line-clamp-2 ${muted}`}>
+                  {repo.description || t.stats.noDescription}
+                </p>
+                <div className={`flex justify-between font-mono text-xs ${muted}`}>
+                  <span>
+                    {new Date(repo.created_at).toLocaleDateString(fr ? "fr-FR" : "en-US")}
+                  </span>
+                  <span>★ {repo.stargazers_count}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-14">
+        <a
+          href={`https://github.com/${USERNAME}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-md px-5 py-3 font-mono text-sm font-medium transition-colors duration-200 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
+        >
+          <FaGithub size={16} aria-hidden="true" />
+          {t.stats.viewGithub} ↗
+        </a>
+      </div>
+    </Shell>
   );
 };
 

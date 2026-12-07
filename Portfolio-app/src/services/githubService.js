@@ -10,36 +10,17 @@ export const getGithubProfile = async (username) => {
   let reposData;
 
   try {
-    if (import.meta.env.DEV) {
-      // En développement local : appel direct à l'API GitHub (pas de token)
-      // Note: Attention aux rate limits de GitHub (60/heure sans token)
-      const userResponse = await fetch(
-        `https://api.github.com/users/${username}`
+    // Fonction serverless (Vercel en prod, middleware Vite en dev) : le token GitHub reste côté serveur
+    const response = await fetch(`/api/github-stats?username=${username}`);
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch GitHub stats from serverless API: ${response.status}`
       );
-      const reposResponse = await fetch(
-        `https://api.github.com/users/${username}/repos?per_page=100`
-      );
-
-      if (!userResponse.ok || !reposResponse.ok) {
-        throw new Error("Failed to fetch GitHub stats from GitHub API");
-      }
-
-      userData = await userResponse.json();
-      reposData = await reposResponse.json();
-    } else {
-      // En production : passer par la fonction serverless sur Vercel
-      // Cela permet de cacher le token GitHub côté serveur
-      const response = await fetch(`/api/github-stats?username=${username}`);
-      if (!response.ok) {
-        throw new Error(
-          `Failed to fetch GitHub stats from serverless API: ${response.status}`
-        );
-      }
-
-      const data = await response.json();
-      userData = data.user;
-      reposData = data.repos;
     }
+
+    const data = await response.json();
+    userData = data.user;
+    reposData = data.repos;
 
     // --- Calcul des Statistiques Dérivées ---
 

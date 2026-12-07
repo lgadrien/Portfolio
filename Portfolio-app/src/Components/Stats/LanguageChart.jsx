@@ -1,47 +1,30 @@
 import React, { useContext } from "react";
 import { motion } from "framer-motion";
-import { ThemeContext } from "../../context/ThemeContext";
 import { LanguageContext } from "../../context/LanguageContext";
-import { FaCode } from "react-icons/fa";
+import SectionHeading from "../SectionHeading";
+
+// Ramp d'opacité de l'accent : le langage le plus utilisé est le plus opaque
+const RAMP = [
+  "rgba(139,92,246,1)",
+  "rgba(139,92,246,0.75)",
+  "rgba(139,92,246,0.5)",
+  "rgba(139,92,246,0.3)",
+];
 
 const LanguageChart = ({ topLanguages }) => {
-  const { darkMode } = useContext(ThemeContext);
   const { language } = useContext(LanguageContext);
-
-  const getLanguageColor = (lang) => {
-    const colors = {
-      JavaScript: "#F7DF1E",
-      TypeScript: "#3178C6",
-      Python: "#3776AB",
-      Java: "#E34F26",
-      HTML: "#E34F26",
-      CSS: "#1572B6",
-      React: "#61DAFB",
-      "C++": "#F34B7D",
-      C: "#555555",
-      PHP: "#777BB4",
-    };
-    return colors[lang] || "#888888";
-  };
 
   return (
     <div className="mb-16">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="p-2 bg-dark-accent/10 rounded-lg">
-          <FaCode className="text-2xl text-dark-accent" />
-        </div>
-        <h2
-          className={`text-2xl font-bold ${
-            darkMode ? "text-dark-text" : "text-light-text"
-          }`}
-        >
-          {language === "fr" ? "Top Langages" : "Top Languages"}
-        </h2>
-      </div>
+      <SectionHeading
+        index="02"
+        title={language === "fr" ? "Langages" : "Languages"}
+        subtitle={language === "fr" ? "répartition de mes dépôts publics" : "split of my public repos"}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {topLanguages.map((lang, index) => {
-          const color = getLanguageColor(lang.language);
+          const color = RAMP[index] ?? "#64748B";
 
           return (
             <motion.div
@@ -49,31 +32,19 @@ const LanguageChart = ({ topLanguages }) => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative overflow-hidden ${
-                darkMode
-                  ? "bg-dark-surface/40 border-white/5"
-                  : "bg-light-surface/60 border-gray-200"
-              } backdrop-blur-md border rounded-xl p-5 group hover:border-dark-accent/30 transition-colors duration-300`}
+              className="relative overflow-hidden rounded-lg border border-light-text/10 bg-light-bg dark:border-dark-bg dark:bg-dark-surface p-5 group hover:border-light-accent/30 dark:hover:border-dark-accent/30 transition-colors duration-300"
             >
               <div className="flex justify-between items-end mb-3 relative z-10">
-                <span
-                  className={`text-lg font-bold ${
-                    darkMode ? "text-dark-text" : "text-light-text"
-                  }`}
-                >
+                <span className="text-lg font-bold text-light-text dark:text-dark-text">
                   {lang.language}
                 </span>
-                <span
-                  className={`text-2xl font-black ${
-                    darkMode ? "text-white" : "text-gray-800"
-                  } opacity-80`}
-                >
+                <span className="font-mono text-2xl font-black text-light-text dark:text-dark-text opacity-80">
                   {lang.percentage}%
                 </span>
               </div>
 
               {/* Progress Bar Container */}
-              <div className="h-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+              <div className="h-2 w-full bg-light-text/10 dark:bg-dark-bg rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${lang.percentage}%` }}

@@ -1,440 +1,194 @@
-import { useState, useEffect, useContext, useRef } from "react";
-import { FaLinkedin, FaGithub, FaEnvelope, FaDownload } from "react-icons/fa";
-import Tilt from "react-parallax-tilt";
-import { ThemeContext } from "../../context/ThemeContext";
+import { useContext } from "react";
+import { FaDownload } from "react-icons/fa";
 import { LanguageContext } from "../../context/LanguageContext";
+import { useScrollToSection } from "../../hooks/useScrollToSection";
+import KpiStrip from "../KpiStrip";
 
-const calculateAge = (birthDate) => {
-  const today = new Date();
-  const birthDateObj = new Date(birthDate);
-  let age = today.getFullYear() - birthDateObj.getFullYear();
-  const monthDifference = today.getMonth() - birthDateObj.getMonth();
-  if (
-    monthDifference < 0 ||
-    (monthDifference === 0 && today.getDate() < birthDateObj.getDate())
-  ) {
-    age--;
-  }
+const BIRTH_DATE = new Date("2005-03-07");
+
+const calculateAge = (today = new Date()) => {
+  let age = today.getFullYear() - BIRTH_DATE.getFullYear();
+  const m = today.getMonth() - BIRTH_DATE.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < BIRTH_DATE.getDate())) age--;
   return age;
 };
 
-const useScrollReveal = () => {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+const POLEN_URL = "https://polen-webdata.vercel.app/";
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const prefersReducedMotion =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
-
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.2,
-      }
-    );
-
-    observer.observe(element);
-
-    return () => {
-      if (element) {
-        observer.unobserve(element);
-      }
-    };
-  }, []);
-
-  return { ref, isVisible };
+const COPY = {
+  fr: {
+    label: "data analyst · full-stack · founder",
+    title: ["Je transforme la donnée en ", "décisions", " et les idées en ", "produits", "."],
+    whoami: (age) => `adrien_le_guen · ${age} ans · Paris`,
+    comment: "# code · finance · entrepreneuriat",
+    status: [
+      "Alternance Data Analyst @ BNP Paribas · SWIFT IT",
+      "MSc Business & Technology Manager @ Epitech Paris",
+    ],
+    founder: ["Fondateur de ", " — agence web & data"],
+    kpis: [
+      ["2023→28", "Epitech Paris"],
+      ["6 mois", "Stage data · BNP Paribas"],
+      ["2026→28", "Alternance · SWIFT IT"],
+      ["01", "Agence fondée · Polen"],
+    ],
+  },
+  en: {
+    label: "data analyst · full-stack · founder",
+    title: ["I turn data into ", "decisions", " and ideas into ", "products", "."],
+    whoami: (age) => `adrien_le_guen · ${age} y/o · Paris`,
+    comment: "# code · finance · entrepreneurship",
+    status: [
+      "Data Analyst apprentice @ BNP Paribas · SWIFT IT",
+      "MSc Business & Technology Manager @ Epitech Paris",
+    ],
+    founder: ["Founder of ", " — web & data agency"],
+    kpis: [
+      ["2023→28", "Epitech Paris"],
+      ["6 months", "Data internship · BNP Paribas"],
+      ["2026→28", "Apprenticeship · SWIFT IT"],
+      ["01", "Agency founded · Polen"],
+    ],
+  },
 };
 
+const accent = "text-light-accent dark:text-dark-accent";
+const muted = "text-light-text-secondary dark:text-dark-text/70";
+const ghostBtn =
+  "inline-flex items-center gap-2 rounded-md border px-4 py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 border-light-text/15 text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:text-dark-text dark:hover:border-dark-accent dark:hover:text-dark-accent";
+
+const Prompt = ({ children }) => (
+  <div>
+    <span className={accent}>$</span> {children}
+  </div>
+);
+
 const Présentation = () => {
-  const { darkMode } = useContext(ThemeContext);
   const { t, language } = useContext(LanguageContext);
-  const [age, setAge] = useState(calculateAge("2005-03-07"));
-  const [heroReady, setHeroReady] = useState(false);
-
-  const heroTitle = useScrollReveal();
-  const heroSubtitle = useScrollReveal();
-  const heroList = useScrollReveal();
-  const heroSocial = useScrollReveal();
-  const heroCta = useScrollReveal();
-  const profileBlock = useScrollReveal();
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setAge(calculateAge("2005-03-07"));
-    }, 86400000);
-    return () => clearInterval(intervalId);
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setHeroReady(true);
-    }, 50);
-    return () => clearTimeout(timer);
-  }, []);
+  const { scrollToSection } = useScrollToSection();
+  const c = COPY[language] ?? COPY.fr;
+  const [t1, em1, t2, em2, t3] = c.title;
 
   return (
-    <div
-      id="présentation"
-      className={`flex flex-col lg:flex-row items-center justify-between px-4 lg:px-16 py-20 mx-auto max-w-7xl ${
-        darkMode ? "dark:text-white text-gray-900" : "text-gray-900"
-      }`}
-    >
-      {/* Image de profil en haut pour mobile */}
-      <div
-        ref={profileBlock.ref}
-        className={`flex items-center justify-center w-full lg:w-1/2 lg:order-2 order-1 mb-6 lg:mb-0 reveal ${
-          profileBlock.isVisible ? "reveal-visible" : ""
-        }`}
-        style={{ transitionDelay: "120ms" }}
-      >
-        <Tilt
-          className="w-48 h-48 lg:w-64 lg:h-64"
-          tiltMaxAngleX={20}
-          tiltMaxAngleY={20}
-          perspective={1000}
-          scale={1.05}
-          glareEnable
-          glareMaxOpacity={0.5}
-          glarePosition="bottom"
-          style={{
-            borderRadius: "50%",
-            overflow: "hidden",
-          }}
-        >
-          <div className="relative w-full h-full rounded-full shadow-2xl overflow-hidden ring-4 ring-dark-accent ring-opacity-70">
-            <img
-              src="/img/PP.png"
-              alt="Photo de profil d'Adrien Le Guen, développeur full-stack"
-              className="w-full h-full object-cover"
-              loading="eager"
-            />
-          </div>
-        </Tilt>
-      </div>
-      {/* Texte de présentation */}
-      <div className="flex flex-col justify-center w-full lg:w-1/2 lg:order-1 order-2 space-y-6 text-center lg:text-left">
-        <div
-          ref={heroTitle.ref}
-          className={`flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 hero-sequence ${
-            heroReady && heroTitle.isVisible ? "hero-sequence-visible" : ""
-          }`}
-          style={{ transitionDelay: heroReady ? "0ms" : undefined }}
-        >
-          <h1 className="text-3xl lg:text-5xl font-extrabold lg:whitespace-nowrap text-center lg:text-left">
-            {t.presentation.greeting}{" "}
-            <span
-              className={`${
-                darkMode ? "text-dark-accent" : "text-light-accent"
-              } font-bold`}
-            >
-              Adrien
-            </span>
+    <div className="mx-auto max-w-6xl px-5 lg:px-10 motion-safe:animate-fade-up">
+      <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-14 items-center pb-14">
+        {/* Texte */}
+        <div className="order-2 lg:order-1">
+          <p className={`font-mono text-xs uppercase tracking-[0.08em] ${accent}`}>
+            {"// "}
+            {c.label}
+          </p>
+          <h1 className="mt-4 mb-7 text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.04] tracking-[-0.035em] text-light-text dark:text-dark-text">
+            <span className="sr-only">Adrien Le Guen — </span>
+            {t1}
+            <em className={`not-italic ${accent}`}>{em1}</em>
+            {t2}
+            <em className={`not-italic ${accent}`}>{em2}</em>
+            {t3}
           </h1>
-          <span className="text-3xl lg:text-5xl" aria-label="wave">
-            👋
-          </span>
-        </div>
-        <p
-          ref={heroSubtitle.ref}
-          className={`text-lg lg:text-xl leading-relaxed hero-sequence ${
-            heroReady && heroSubtitle.isVisible ? "hero-sequence-visible" : ""
-          }`}
-          style={{ transitionDelay: heroReady ? "120ms" : undefined }}
-        >
-          {language === "fr" ? (
-            <>
-              Je suis développeur{" "}
-              <span
-                className={`${
-                  darkMode ? "text-dark-accent" : "text-light-accent"
-                } font-semibold`}
-              >
-                full-stack
-              </span>{" "}
-              et{" "}
-              <span
-                className={`${
-                  darkMode ? "text-dark-accent" : "text-light-accent"
-                } font-semibold`}
-              >
-                data analyst
-              </span>
-              , passionné par le code, les nouvelles technologies,
-              l&apos;entrepreneuriat et la finance. J&apos;aime transformer des
-              idées (ou des datasets un peu chaotiques) en projets concrets et
-              utiles.
-            </>
-          ) : (
-            <>
-              I&apos;m a{" "}
-              <span
-                className={`${
-                  darkMode ? "text-dark-accent" : "text-light-accent"
-                } font-semibold`}
-              >
-                full-stack
-              </span>{" "}
-              developer and{" "}
-              <span
-                className={`${
-                  darkMode ? "text-dark-accent" : "text-light-accent"
-                } font-semibold`}
-              >
-                data analyst
-              </span>
-              , passionate about code, new technologies, entrepreneurship and
-              finance. I enjoy turning raw ideas (or messy datasets) into
-              concrete, useful projects.
-            </>
-          )}
-        </p>
-        <ul ref={heroList.ref} className="space-y-3 text-lg">
-          <li
-            className={`transform-gpu transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-              heroReady && heroList.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-3"
-            }`}
-            style={{
-              transitionDelay:
-                heroReady && heroList.isVisible ? "0ms" : undefined,
-            }}
-          >
-            {language === "fr" ? (
-              <>
-                🎓 Étudiant à <strong>Epitech Paris</strong>, promotion{" "}
-                <strong>2028</strong>, je prépare le{" "}
-                <strong>Master of Science Business & Technology Manager</strong>
-                .
-              </>
-            ) : (
-              <>
-                🎓 Student at <strong>Epitech Paris</strong>, class of{" "}
-                <strong>2028</strong>, preparing for a{" "}
-                <strong>Master of Science Business & Technology Manager</strong>
-                .
-              </>
-            )}
-          </li>
-          <li
-            className={`transform-gpu transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-              heroReady && heroList.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-3"
-            }`}
-            style={{
-              transitionDelay:
-                heroReady && heroList.isVisible ? "80ms" : undefined,
-            }}
-          >
-            {language === "fr" ? (
-              <>
-                🚀 En 2026, je recherche une alternance en data / IA pour
-                continuer à monter en compétences et travailler sur des projets
-                concrets.
-              </>
-            ) : (
-              <>
-                🚀 In 2026, I&apos;m looking for an apprenticeship in data / AI
-                to keep learning and work on real-world projects.
-              </>
-            )}
-          </li>
-          <li
-            className={`transform-gpu transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-              heroReady && heroList.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-3"
-            }`}
-            style={{
-              transitionDelay:
-                heroReady && heroList.isVisible ? "160ms" : undefined,
-            }}
-          >
-            {language === "fr" ? (
-              <>
-                🏢 Fondateur de l&apos;agence{" "}
+
+          {/* Bloc terminal */}
+          <div className="overflow-hidden rounded-lg border font-mono text-[13px] leading-[1.75] border-light-text/10 bg-light-bg shadow-sm dark:border-dark-bg dark:bg-dark-surface dark:shadow-none">
+            <div className="border-b px-4 py-1.5 text-[11px] border-light-text/10 text-light-text-secondary dark:border-dark-bg dark:text-dark-text/40">
+              ~/adrien — zsh
+            </div>
+            <div className="px-4 py-3 text-light-text dark:text-dark-text overflow-x-auto">
+              <Prompt>whoami</Prompt>
+              <div className={muted}>{c.whoami(calculateAge())}</div>
+              <div className="text-light-text-secondary/70 dark:text-dark-text/40">{c.comment}</div>
+              <Prompt>cat status.txt</Prompt>
+              {c.status.map((line) => (
+                <div key={line} className={muted}>
+                  ▸ {line}
+                </div>
+              ))}
+              <div className={muted}>
+                ▸ {c.founder[0]}
                 <a
-                  href="https://polen-webdata.vercel.app/"
+                  href={POLEN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${
-                    darkMode ? "text-dark-accent" : "text-light-accent"
-                  } link-underline font-semibold`}
+                  className={`${accent} font-medium underline decoration-1 underline-offset-4 decoration-transparent hover:decoration-current transition-colors`}
                 >
                   Polen
                 </a>
-                .
-              </>
-            ) : (
-              <>
-                🏢 Founder of{" "}
-                <a
-                  href="https://polen-webdata.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${
-                    darkMode ? "text-dark-accent" : "text-light-accent"
-                  } link-underline font-semibold`}
-                >
-                  Polen
-                </a>{" "}
-                agency.
-              </>
-            )}
-          </li>
-          <li
-            className={`transform-gpu transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-              heroReady && heroList.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-3"
-            }`}
-            style={{
-              transitionDelay:
-                heroReady && heroList.isVisible ? "240ms" : undefined,
-            }}
-          >
-            {language === "fr" ? (
-              <>
-                📅 Âge actuel : <strong>{age} ans</strong>.
-              </>
-            ) : (
-              <>
-                📅 Current age : <strong>{age} years old</strong>.
-              </>
-            )}
-          </li>
-          <li
-            className={`transform-gpu transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-              heroReady && heroList.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-3"
-            }`}
-            style={{
-              transitionDelay:
-                heroReady && heroList.isVisible ? "320ms" : undefined,
-            }}
-          >
-            {language === "fr" ? (
-              <>💻 Découvrez mes projets sur </>
-            ) : (
-              <>💻 Check out my projects on </>
-            )}
+                {c.founder[1]}
+              </div>
+              <Prompt>
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-2 h-[15px] align-[-2px] bg-light-accent dark:bg-dark-accent animate-blink"
+                />
+              </Prompt>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <a
+              href="/CV_Adrien_Le_Guen.pdf"
+              download="CV_Adrien_Le_Guen.pdf"
+              className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
+            >
+              <FaDownload size={12} aria-hidden="true" />
+              {t.home.downloadCV}
+            </a>
             <a
               href="https://github.com/lgadrien"
               target="_blank"
               rel="noopener noreferrer"
-              className={`${
-                darkMode ? "text-dark-accent" : "text-light-accent"
-              } link-underline font-semibold`}
+              className={ghostBtn}
             >
-              GitHub
+              github ↗
             </a>
-            .
-          </li>
-          <li
-            className={`transform-gpu transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-              heroReady && heroList.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-3"
-            }`}
-            style={{
-              transitionDelay:
-                heroReady && heroList.isVisible ? "400ms" : undefined,
-            }}
-          >
-            {language === "fr" ? (
-              <>✉️ Contactez-moi via </>
-            ) : (
-              <>✉️ Contact me via </>
-            )}
             <a
-              href="mailto:adrien.leguen.p@gmail.com"
-              className={`${
-                darkMode ? "text-dark-accent" : "text-light-accent"
-              } link-underline font-semibold`}
+              href="https://www.linkedin.com/in/adrien-le-guen/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={ghostBtn}
             >
-              {language === "fr" ? "mon email" : "my email"}
+              linkedin ↗
             </a>
-            .
-          </li>
-        </ul>
-        <div
-          ref={heroSocial.ref}
-          className={`flex items-center justify-center lg:justify-start space-x-6 hero-sequence ${
-            heroReady && heroSocial.isVisible ? "hero-sequence-visible" : ""
-          }`}
-          style={{ transitionDelay: heroReady ? "400ms" : undefined }}
-        >
-          <a
-            href="https://www.linkedin.com/in/adrien-le-guen/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${
-              darkMode ? "text-dark-accent" : "text-light-accent"
-            } hover:text-dark-accent transition-transform duration-300 transform-gpu hover:scale-110`}
-            aria-label="Voir mon profil LinkedIn"
-          >
-            <FaLinkedin size={32} aria-hidden="true" />
-          </a>
-          <a
-            href="https://github.com/lgadrien"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${
-              darkMode ? "text-gray-300" : "text-light-accent"
-            } hover:text-dark-accent transition-transform duration-300 transform-gpu hover:scale-110`}
-            aria-label="Voir mon profil GitHub"
-          >
-            <FaGithub size={32} aria-hidden="true" />
-          </a>
-
-          <a
-            href="mailto:adrien.leguen.p@gmail.com"
-            className={`${
-              darkMode ? "text-gray-300" : "text-light-accent"
-            } hover:text-dark-accent transition-transform duration-300 transform-gpu hover:scale-110`}
-            aria-label="M'envoyer un email"
-          >
-            <FaEnvelope size={32} aria-hidden="true" />
-          </a>
+            <button onClick={() => scrollToSection("contact")} className={ghostBtn}>
+              contact
+            </button>
+          </div>
         </div>
-        <a
-          ref={heroCta.ref}
-          href="/CV_Adrien_Le_Guen.pdf"
-          download="CV_Adrien_Le_Guen.pdf"
-          className={`inline-block transform-gpu ${
-            darkMode
-              ? "bg-dark-accent text-dark-bg hover:bg-white"
-              : "bg-light-accent text-white hover:bg-dark-accent"
-          } font-semibold py-3 px-8 rounded-lg shadow-lg transition-[transform,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:scale-[1.03] hover:shadow-2xl mt-4 hero-sequence ${
-            heroReady && heroCta.isVisible ? "hero-sequence-visible" : ""
-          }`}
-          style={{ transitionDelay: heroReady ? "500ms" : undefined }}
-          aria-label="Télécharger le CV d'Adrien Le Guen au format PDF"
-        >
-          <FaDownload className="mr-2 inline" aria-hidden="true" />{" "}
-          {t.home.downloadCV}
-        </a>
+
+        {/* Photo encadrée */}
+        <figure className="order-1 lg:order-2 relative mx-auto w-52 sm:w-60 lg:w-full lg:max-w-[340px] p-3.5">
+          <img
+            src="/img/PP.webp"
+            width="512"
+            height="512"
+            alt={
+              language === "fr"
+                ? "Photo de profil d'Adrien Le Guen"
+                : "Profile picture of Adrien Le Guen"
+            }
+            className="block w-full aspect-square object-cover rounded"
+          />
+          {[
+            "top-0 left-0 border-t-2 border-l-2",
+            "top-0 right-0 border-t-2 border-r-2",
+            "bottom-8 left-0 border-b-2 border-l-2",
+            "bottom-8 right-0 border-b-2 border-r-2",
+          ].map((pos) => (
+            <i
+              key={pos}
+              aria-hidden="true"
+              className={`absolute w-5 h-5 border-light-accent dark:border-dark-accent ${pos}`}
+            />
+          ))}
+          <figcaption className="mt-3 flex justify-between font-mono text-[11px] text-light-text-secondary dark:text-dark-text/40">
+            <span>IMG_001.webp</span>
+            <span>48.85°N 2.35°E</span>
+          </figcaption>
+        </figure>
       </div>
+
+      {/* Chiffres clés */}
+      <KpiStrip items={c.kpis} />
     </div>
   );
 };

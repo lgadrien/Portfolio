@@ -1,39 +1,35 @@
-import React, { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 
 export const ThemeContext = createContext();
 
+// Choix explicite du visiteur, sinon réglage clair/sombre du système.
+// Même logique que le script inline de index.html (qui évite le flash au chargement).
+const getInitialDarkMode = () => {
+  try {
+    const stored = localStorage.getItem("darkMode");
+    if (stored !== null) return JSON.parse(stored);
+  } catch {
+    // localStorage indisponible (navigation privée stricte) : on suit le système
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+};
+
 const ThemeProvider = ({ children }) => {
-  // Initialiser directement avec la valeur du localStorage
-  const [darkMode, setDarkMode] = useState(() => {
-    const storedTheme = localStorage.getItem("darkMode");
-    return storedTheme ? JSON.parse(storedTheme) : false;
-  });
+  const [darkMode, setDarkMode] = useState(getInitialDarkMode);
 
   useEffect(() => {
-    // Ajouter la classe d'animation
-    document.documentElement.classList.add("theme-transitioning");
-
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-      document.body.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      document.body.classList.remove("dark");
-    }
-
-    // Retirer la classe d'animation après 400ms
-    const timer = setTimeout(() => {
-      document.documentElement.classList.remove("theme-transitioning");
-    }, 400);
-
-    // Stocker le thème dans localStorage pour la persistance
-    localStorage.setItem("darkMode", JSON.stringify(darkMode));
-
-    return () => clearTimeout(timer);
+    document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
   const toggleDarkMode = () => {
-    setDarkMode((prevMode) => !prevMode);
+    setDarkMode((prev) => {
+      try {
+        localStorage.setItem("darkMode", JSON.stringify(!prev));
+      } catch {
+        // pas de persistance possible : le choix vaut pour la session
+      }
+      return !prev;
+    });
   };
 
   return (

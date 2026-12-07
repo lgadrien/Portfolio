@@ -19,29 +19,17 @@ const ErrorPage = () => {
       margin: "0 5px",
       borderRadius: "50%",
       animation: "pulse 1.5s infinite ease-in-out",
-      background: darkMode ? "#8B5CF6" : "#475569",
+      background: darkMode ? "#8B5CF6" : "#7C3AED",
     },
   };
 
   return (
-    <div
-      className={`flex flex-col min-h-screen ${
-        darkMode ? "bg-dark-bg" : "bg-light-bg"
-      }`}
-    >
+    <div className="flex flex-col min-h-screen bg-light-surface dark:bg-dark-deep">
       <div className="flex-grow flex flex-col justify-center items-center p-4">
-        <h1
-          className={`text-5xl font-bold mb-4 ${
-            darkMode ? "text-dark-text" : "text-light-text"
-          }`}
-        >
+        <h1 className="text-5xl font-bold mb-4 text-light-text dark:text-dark-text">
           {t.error.title}
         </h1>
-        <p
-          className={`text-xl mb-8 ${
-            darkMode ? "text-gray-400" : "text-light-accent"
-          } text-center`}
-        >
+        <p className="text-xl mb-8 text-light-text-secondary dark:text-dark-text/60 text-center">
           {t.error.message}
         </p>
         <div style={loaderStyle.wrapper}>
@@ -51,11 +39,7 @@ const ErrorPage = () => {
         </div>
         <a
           href="/"
-          className={`mt-8 px-6 py-2 rounded border ${
-            darkMode
-              ? "border-dark-accent text-dark-accent hover:bg-dark-surface"
-              : "border-light-accent text-light-accent hover:bg-light-surface"
-          } transition duration-300`}
+          className="mt-8 px-6 py-2 rounded border border-light-accent text-light-accent hover:bg-light-accent/10 dark:border-dark-accent dark:text-dark-accent dark:hover:bg-dark-accent/15 transition duration-300"
         >
           {t.error.backHome}
         </a>
