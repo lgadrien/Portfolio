@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](https://github.com/lgadrien/Portfolio/compare/v1.1.5...v1.2.0) (2026-12-07)
+
+
+### Features
+
+* **mobile:** bottom tab bar and touch-friendly layout ([1ea9321](https://github.com/lgadrien/Portfolio/commit/1ea932183b3f936147683905248f7a78350f4e7d))
+
 ### [1.1.5](https://github.com/lgadrien/Portfolio/compare/v1.1.4...v1.1.5) (2026-12-07)
 
 
