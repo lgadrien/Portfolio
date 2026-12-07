@@ -55,7 +55,7 @@ const COPY = {
 const accent = "text-light-accent dark:text-dark-accent";
 const muted = "text-light-text-secondary dark:text-dark-text/70";
 const ghostBtn =
-  "inline-flex items-center gap-2 rounded-md border px-4 py-3 md:py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 border-light-text/15 text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:text-dark-text dark:hover:border-dark-accent dark:hover:text-dark-accent";
+  "inline-flex items-center justify-center gap-2 rounded-md border px-2 sm:px-4 py-3 md:py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 border-light-text/15 text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:text-dark-text dark:hover:border-dark-accent dark:hover:text-dark-accent";
 
 const Prompt = ({ children }) => (
   <div>
@@ -124,11 +124,11 @@ const Présentation = () => {
           </div>
 
           {/* Actions */}
-          <div className="lg:mt-6 flex flex-wrap gap-2.5">
+          <div className="lg:mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
             <a
               href="/CV_Adrien_Le_Guen.pdf"
               download="CV_Adrien_Le_Guen.pdf"
-              className="inline-flex items-center gap-2 rounded-md px-4 py-3 md:py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
+              className="col-span-3 inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 md:py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
             >
               <FaDownload size={12} aria-hidden="true" />
               {t.home.downloadCV}

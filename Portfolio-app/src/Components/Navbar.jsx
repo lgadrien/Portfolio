@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { FaSun, FaMoon } from "react-icons/fa";
+import { FaSun, FaMoon, FaCode, FaStream, FaEnvelope, FaChartBar } from "react-icons/fa";
 import { ThemeContext } from "../context/ThemeContext";
 import { LanguageContext } from "../context/LanguageContext";
 import { useScrollToSection } from "../hooks/useScrollToSection";
@@ -31,6 +31,11 @@ const TICKER = {
 };
 
 const SECTIONS = ["techskills", "timeline", "contact"];
+const TABS = [
+  ["techskills", FaCode],
+  ["timeline", FaStream],
+  ["contact", FaEnvelope],
+];
 
 const linkClass =
   "px-3 py-2 rounded-md font-mono text-[13px] transition-colors duration-200 text-light-text-secondary hover:text-light-accent hover:bg-light-accent/10 dark:text-dark-text/60 dark:hover:text-dark-text dark:hover:bg-dark-surface";
@@ -39,7 +44,7 @@ const iconBtnClass =
   "h-11 min-w-11 md:h-9 md:min-w-9 px-2 grid place-items-center rounded-md border transition-colors duration-200 border-light-text/10 text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:text-dark-text dark:hover:border-dark-accent dark:hover:text-dark-accent";
 
 const tabClass = (active) =>
-  `flex-1 h-14 grid place-items-center font-mono text-[11px] transition-colors ${
+  `flex-1 h-14 flex flex-col items-center justify-center gap-1 font-mono text-[11px] transition-colors ${
     active
       ? "text-light-accent dark:text-dark-accent"
       : "text-light-text-secondary hover:text-light-accent dark:text-dark-text/60 dark:hover:text-dark-text"
@@ -152,13 +157,14 @@ const NavBar = () => {
         }
         className="md:hidden fixed inset-x-0 bottom-0 z-50 flex border-t border-light-text/10 bg-light-bg/90 backdrop-blur-md dark:border-dark-bg dark:bg-dark-deep/90"
       >
-        {SECTIONS.map((section) => (
+        {TABS.map(([section, Icon]) => (
           <button
             key={section}
             onClick={() => handleNavigation(section)}
             className={tabClass(false)}
           >
-            {label(section)}
+            <Icon size={16} aria-hidden="true" />
+            {label(section).slice(2)}
           </button>
         ))}
         <Link
@@ -166,7 +172,8 @@ const NavBar = () => {
           aria-current={location.pathname === "/stats" ? "page" : undefined}
           className={tabClass(location.pathname === "/stats")}
         >
-          ./stats
+          <FaChartBar size={16} aria-hidden="true" />
+          stats
         </Link>
       </nav>
     </>

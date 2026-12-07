@@ -213,7 +213,7 @@ const ContactForm = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 rounded-md px-5 py-3 font-mono text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-mono text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
           >
             {isSubmitting ? (
               <>
