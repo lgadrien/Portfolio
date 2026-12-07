@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://github.com/lgadrien/Portfolio/compare/v1.2.0...v1.3.0) (2026-12-07)
+
+
+### Features
+
+* **mobile:** touch-friendly buttons ([2ad5910](https://github.com/lgadrien/Portfolio/commit/2ad59104244e1fbc35c3b6600d3a680f3cd04b6d))
+
 ## [1.2.0](https://github.com/lgadrien/Portfolio/compare/v1.1.5...v1.2.0) (2026-12-07)
 
 
