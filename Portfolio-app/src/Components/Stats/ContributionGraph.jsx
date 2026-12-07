@@ -124,7 +124,7 @@ const ContributionGraph = ({ username }) => {
               key={r.value}
               onClick={() => setRange(r.value)}
               aria-pressed={range === r.value}
-              className={`font-mono px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-200 ${
+              className={`font-mono max-md:min-h-11 px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-200 ${
                 range === r.value
                   ? "bg-light-accent text-light-bg dark:bg-dark-accent dark:text-dark-deep"
                   : "text-light-text-secondary hover:text-light-text hover:bg-light-text/5 dark:text-dark-text/60 dark:hover:text-dark-text dark:hover:bg-dark-bg"

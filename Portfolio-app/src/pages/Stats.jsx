@@ -16,7 +16,7 @@ const muted = "text-light-text-secondary dark:text-dark-text/60";
 
 // Coquille commune aux états chargement / erreur / contenu
 const Shell = ({ children }) => (
-  <div className="relative min-h-screen pt-32 lg:pt-36 pb-16">
+  <div className="relative min-h-screen pt-20 md:pt-32 lg:pt-36 pb-16">
     <AnimatedBackground />
     <div className="relative z-10 mx-auto max-w-6xl px-5 lg:px-10">{children}</div>
   </div>

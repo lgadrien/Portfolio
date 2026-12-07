@@ -27,7 +27,7 @@ const Home = () => {
     <div className="min-h-screen w-full overflow-x-hidden relative">
       <AnimatedBackground />
       <div className="relative z-10">
-        <section id="présentation" className="pt-32 lg:pt-36">
+        <section id="présentation" className="pt-20 md:pt-32 lg:pt-36">
           <Présentation />
         </section>
         <section id="techskills" className="py-16 lg:py-24">

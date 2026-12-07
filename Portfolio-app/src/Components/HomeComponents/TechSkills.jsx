@@ -106,7 +106,7 @@ const TechSkills = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-md border px-3 py-2 text-[13px] transition-colors duration-200 border-light-text/10 bg-light-bg text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:bg-dark-surface dark:text-dark-text/85 dark:hover:border-dark-accent dark:hover:text-dark-accent"
+                  className="group inline-flex items-center gap-2 rounded-md border px-3 py-3 md:py-2 text-[13px] transition-colors duration-200 border-light-text/10 bg-light-bg text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:bg-dark-surface dark:text-dark-text/85 dark:hover:border-dark-accent dark:hover:text-dark-accent"
                 >
                   <Icon
                     aria-hidden="true"

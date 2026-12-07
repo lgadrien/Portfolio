@@ -55,7 +55,7 @@ const COPY = {
 const accent = "text-light-accent dark:text-dark-accent";
 const muted = "text-light-text-secondary dark:text-dark-text/70";
 const ghostBtn =
-  "inline-flex items-center gap-2 rounded-md border px-4 py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 border-light-text/15 text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:text-dark-text dark:hover:border-dark-accent dark:hover:text-dark-accent";
+  "inline-flex items-center gap-2 rounded-md border px-4 py-3 md:py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 border-light-text/15 text-light-text hover:border-light-accent hover:text-light-accent dark:border-dark-bg dark:text-dark-text dark:hover:border-dark-accent dark:hover:text-dark-accent";
 
 const Prompt = ({ children }) => (
   <div>
@@ -73,7 +73,7 @@ const Présentation = () => {
     <div className="mx-auto max-w-6xl px-5 lg:px-10 motion-safe:animate-fade-up">
       <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-14 items-center pb-14">
         {/* Texte */}
-        <div className="order-2 lg:order-1">
+        <div className="order-2 lg:order-1 flex flex-col">
           <p className={`font-mono text-xs uppercase tracking-[0.08em] ${accent}`}>
             {"// "}
             {c.label}
@@ -88,7 +88,7 @@ const Présentation = () => {
           </h1>
 
           {/* Bloc terminal */}
-          <div className="overflow-hidden rounded-lg border font-mono text-[13px] leading-[1.75] border-light-text/10 bg-light-bg shadow-sm dark:border-dark-bg dark:bg-dark-surface dark:shadow-none">
+          <div className="max-lg:order-last max-lg:mt-6 overflow-hidden rounded-lg border font-mono text-[13px] leading-[1.75] border-light-text/10 bg-light-bg shadow-sm dark:border-dark-bg dark:bg-dark-surface dark:shadow-none">
             <div className="border-b px-4 py-1.5 text-[11px] border-light-text/10 text-light-text-secondary dark:border-dark-bg dark:text-dark-text/40">
               ~/adrien — zsh
             </div>
@@ -124,11 +124,11 @@ const Présentation = () => {
           </div>
 
           {/* Actions */}
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className="lg:mt-6 flex flex-wrap gap-2.5">
             <a
               href="/CV_Adrien_Le_Guen.pdf"
               download="CV_Adrien_Le_Guen.pdf"
-              className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
+              className="inline-flex items-center gap-2 rounded-md px-4 py-3 md:py-2.5 font-mono text-[13px] font-medium transition-colors duration-200 bg-light-accent text-white hover:bg-light-hover dark:bg-dark-accent dark:text-dark-deep dark:hover:bg-dark-text"
             >
               <FaDownload size={12} aria-hidden="true" />
               {t.home.downloadCV}
@@ -156,7 +156,7 @@ const Présentation = () => {
         </div>
 
         {/* Photo encadrée */}
-        <figure className="order-1 lg:order-2 relative mx-auto w-52 sm:w-60 lg:w-full lg:max-w-[340px] p-3.5">
+        <figure className="order-1 lg:order-2 relative mx-auto w-40 sm:w-60 lg:w-full lg:max-w-[340px] p-3.5">
           <img
             src="/img/PP.webp"
             width="512"

@@ -38,7 +38,7 @@ const RepoList = ({
             key={lang}
             onClick={() => onLanguageChange(lang)}
             aria-pressed={selectedLanguage === lang}
-            className={`font-mono px-3 py-1.5 text-xs font-semibold rounded-md transition-colors duration-200 ${
+            className={`font-mono max-md:min-h-11 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors duration-200 ${
               selectedLanguage === lang
                 ? "bg-light-accent text-light-bg dark:bg-dark-accent dark:text-dark-deep"
                 : "border border-light-text/10 bg-light-bg text-light-text-secondary hover:text-light-text dark:border-dark-bg dark:bg-dark-surface dark:text-dark-text/60 dark:hover:text-dark-text"

@@ -25,7 +25,7 @@ const Footer = () => {
                 target: "_blank",
                 rel: "noopener noreferrer",
               })}
-              className="transition-colors hover:text-light-accent dark:hover:text-dark-accent"
+              className="py-3.5 sm:py-0 transition-colors hover:text-light-accent dark:hover:text-dark-accent"
             >
               {name} ↗
             </a>
