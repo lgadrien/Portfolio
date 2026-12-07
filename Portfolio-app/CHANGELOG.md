@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.1.0](https://github.com/lgadrien/Portfolio/compare/v1.0.2...v1.1.0) (2026-12-07)
+
+
+### Features
+
+* redesign portfolio with terminal-style ui ([fc6630d](https://github.com/lgadrien/Portfolio/commit/fc6630d7c633ba5a0c1f03d485b45ad4eb83fca6))
+
+
+### Bug Fixes
+
+* **seo:** set site name so google shows "adrien le guen" instead of vercel ([3104ec3](https://github.com/lgadrien/Portfolio/commit/3104ec384c55eb786e9d769d3e7c9c026dcb7f96))
+
 ### [1.0.2](https://github.com/lgadrien/Portfolio/compare/v1.0.1...v1.0.2) (2026-06-28)
 
 
