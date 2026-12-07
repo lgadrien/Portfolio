@@ -55,7 +55,7 @@ const Timeline = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-5 lg:px-10">
-      <SectionHeading index="02" title={t.nav.timeline} subtitle={t.timeline.subtitle} />
+      <SectionHeading index="03" title={t.nav.timeline} subtitle={t.timeline.subtitle} />
 
       <p className="mb-6 font-mono text-sm text-light-text dark:text-dark-text">
         <span className="text-light-accent dark:text-dark-accent">$</span> git log --career

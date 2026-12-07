@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Présentation from "../Components/HomeComponents/Présentation";
 import TechSkills from "../Components/HomeComponents/TechSkills";
+import Projects from "../Components/HomeComponents/Projects";
 import Timeline from "../Components/HomeComponents/Timeline";
 import Contact from "../Components/HomeComponents/Contact";
 import AnimatedBackground from "../Components/AnimatedBackground";
@@ -32,6 +33,9 @@ const Home = () => {
         </section>
         <section id="techskills" className="py-16 lg:py-24">
           <TechSkills />
+        </section>
+        <section id="projects" className="py-16 lg:py-24">
+          <Projects />
         </section>
         <section id="timeline" className="py-16 lg:py-24">
           <Timeline />

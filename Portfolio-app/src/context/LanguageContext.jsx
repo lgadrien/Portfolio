@@ -6,6 +6,7 @@ const translations = {
   fr: {
     nav: {
       skills: "Compétences",
+      projects: "Projets",
       timeline: "Parcours",
       contact: "Contact",
     },
@@ -14,6 +15,10 @@ const translations = {
     },
     skills: {
       subtitle: "Les technos que j'utilise au quotidien",
+    },
+    projects: {
+      subtitle: "Ce que j'ai construit, code à l'appui",
+      demo: "démo",
     },
     timeline: {
       subtitle: "Les étapes qui ont marqué mon parcours",
@@ -62,6 +67,7 @@ const translations = {
   en: {
     nav: {
       skills: "Skills",
+      projects: "Projects",
       timeline: "Journey",
       contact: "Contact",
     },
@@ -70,6 +76,10 @@ const translations = {
     },
     skills: {
       subtitle: "Technologies I use every day",
+    },
+    projects: {
+      subtitle: "Things I've built, code included",
+      demo: "demo",
     },
     timeline: {
       subtitle: "Key steps of my journey",

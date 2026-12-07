@@ -121,7 +121,7 @@ const ContactForm = () => {
     <div className="mx-auto max-w-6xl px-5 lg:px-10">
       {/* Rendu dans <body> : sinon coincé dans le calque z-10 de la page, sous le header fixe */}
       {createPortal(<ToastContainer style={{ top: "6rem" }} />, document.body)}
-      <SectionHeading index="03" title={t.contact.title} subtitle={t.contact.subtitle} />
+      <SectionHeading index="04" title={t.contact.title} subtitle={t.contact.subtitle} />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
         {/* Canaux directs */}
