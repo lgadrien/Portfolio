@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.1.2](https://github.com/lgadrien/Portfolio/compare/v1.1.1...v1.1.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **contact:** show toasts below the fixed header ([37d1e86](https://github.com/lgadrien/Portfolio/commit/37d1e86b6ff5f712fdc4e0a518fdddf2bc870d96))
+
 ### [1.1.1](https://github.com/lgadrien/Portfolio/compare/v1.1.0...v1.1.1) (2026-12-07)
 
 
