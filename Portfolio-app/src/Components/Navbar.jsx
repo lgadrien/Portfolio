@@ -9,7 +9,7 @@ const TICKER = {
   fr: [
     ["▲", "Epitech Paris · promo 2028"],
     ["●", "BNP Paribas · SWIFT IT · en poste"],
-    ["▲", "Polen · agence web & data"],
+    ["▲", "Polen · connecteurs MCP"],
     ["", "Python"],
     ["", "SQL"],
     ["", "Power BI"],
@@ -20,7 +20,7 @@ const TICKER = {
   en: [
     ["▲", "Epitech Paris · class of 2028"],
     ["●", "BNP Paribas · SWIFT IT · on the job"],
-    ["▲", "Polen · web & data agency"],
+    ["▲", "Polen · MCP connectors"],
     ["", "Python"],
     ["", "SQL"],
     ["", "Power BI"],

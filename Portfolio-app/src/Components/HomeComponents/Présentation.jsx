@@ -13,7 +13,7 @@ const calculateAge = (today = new Date()) => {
   return age;
 };
 
-const POLEN_URL = "https://polen-webdata.vercel.app/";
+const POLEN_URL = "https://getpolen.vercel.app/";
 
 const COPY = {
   fr: {
@@ -25,12 +25,12 @@ const COPY = {
       "Alternance Data Analyst @ BNP Paribas · SWIFT IT",
       "MSc Business & Technology Manager @ Epitech Paris",
     ],
-    founder: ["Fondateur de ", " — agence web & data"],
+    founder: ["Fondateur de ", " — connecteurs MCP pour logiciels métier"],
     kpis: [
       ["2023→28", "Epitech Paris"],
       ["6 mois", "Stage data · BNP Paribas"],
       ["2026→28", "Alternance · SWIFT IT"],
-      ["01", "Agence fondée · Polen"],
+      ["01", "Activité lancée · Polen"],
     ],
   },
   en: {
@@ -42,12 +42,12 @@ const COPY = {
       "Data Analyst apprentice @ BNP Paribas · SWIFT IT",
       "MSc Business & Technology Manager @ Epitech Paris",
     ],
-    founder: ["Founder of ", " — web & data agency"],
+    founder: ["Founder of ", " — MCP connectors for business software"],
     kpis: [
       ["2023→28", "Epitech Paris"],
       ["6 months", "Data internship · BNP Paribas"],
       ["2026→28", "Apprenticeship · SWIFT IT"],
-      ["01", "Agency founded · Polen"],
+      ["01", "Venture launched · Polen"],
     ],
   },
 };
