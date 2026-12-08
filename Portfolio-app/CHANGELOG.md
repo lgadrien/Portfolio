@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](https://github.com/lgadrien/Portfolio/compare/v1.4.0...v1.5.0) (2026-12-08)
+
+
+### Features
+
+* **polen:** update offer and link to getpolen.vercel.app ([6a4bd5d](https://github.com/lgadrien/Portfolio/commit/6a4bd5dc6ecc828cbe5603f9c7ceb5fb6926576f))
+
 ## [1.4.0](https://github.com/lgadrien/Portfolio/compare/v1.3.0...v1.4.0) (2026-12-07)
 
 
